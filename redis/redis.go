@@ -4,8 +4,9 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"github.com/redis/go-redis/v9"
 	"time"
+
+	"github.com/redis/go-redis/v9"
 )
 
 type RedisClient interface {
@@ -29,6 +30,7 @@ func NewRedisClient() (Client, error) {
 		return Client{redisClient: redisClient}, err
 	}
 	fmt.Println("connected to redis: ", pong)
+	fmt.Println("redisClient: ", redisClient)
 	return Client{redisClient: redisClient}, nil
 }
 
